@@ -168,15 +168,15 @@ class Jigoro:
         except: pass
         self._kill()
     
-    def set_brightness(self, value: int) -> None:
+    def set_brightness(self, value: int, *, await_response: bool = False) -> None:
         """Set the brightness of the Coding Kit's LEDs."""
-        self._run(self._write(brightness_uuid, bytes([clamp(value, 0, 100)])))
+        self._run(self._write(brightness_uuid, bytes([clamp(value, 0, 100)]), response=await_response))
     
-    def send(self, packet: bytes, force: bool = False) -> bool:
+    def send(self, packet: bytes, force: bool = False, *, await_response: bool = False) -> bool:
         """Send an LED color packet to the Coding Kit. Returns True if write was attempted, otherwise False."""
         if packet == self._last_packet and not force:
             return False
-        self._run(self._write(led_uuid, packet, response=False))
+        self._run(self._write(led_uuid, packet, response=await_response))
         self._last_packet = packet
         return True
     
