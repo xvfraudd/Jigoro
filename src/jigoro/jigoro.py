@@ -29,7 +29,7 @@ def clamp(value: int, min_value: int = 0, max_value: int = 255) -> int:
 
 class Frame:
     def __init__(self):
-        """The Frame class is used to construct the data for all 9 LEDs on the system."""
+        """The Frame class is used to construct the data for all 9 LEDs on the Coding Kit."""
         self.colors: list = [(0,0,0)] * 9
     def set(self, led: int, r: int, g: int, b: int) -> Frame:
         if led not in range(0,9):
@@ -149,7 +149,7 @@ class Jigoro:
     
     @property
     def battery(self) -> int:
-        """Returns the current battery level of the system, or None."""
+        """Returns the current battery level of the Coding Kit, or None."""
         return self._battery
     
     @property
