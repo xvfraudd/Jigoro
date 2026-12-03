@@ -2,6 +2,7 @@
 Jigoro is a Python library that interfaces with the Kano Star Wars Coding Kit and Kano Frozen 2 Coding Kit.
 
 Find it on PyPI: [jigoro - PyPI](https://pypi.org/project/jigoro).
+Find it on GitHub: [xvfraudd/Jigoro](https://github.com/xvfraudd/Jigoro)
 
 **NOTE:** I have *not* tested this with the Kano Frozen 2 Coding Kit. It *should*, in theory, work, but unless someone can try it and see, I'm not certain.
 

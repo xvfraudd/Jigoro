@@ -102,7 +102,7 @@ class Jigoro:
         self._client = BleakClient(dx, timeout=15.0)
         try: await self._client.connect()
         except Exception as e:
-            await self.disconnect()
+            await self._disconnect()
             raise e
         await self._client.start_notify(sensor_uuid, self._when_we_feel_it_sensor)
         await self._client.start_notify(battery_uuid, self._when_we_feel_it_battery)
