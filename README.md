@@ -2,6 +2,7 @@
 Jigoro is a Python library that interfaces with the Kano Star Wars Coding Kit and Kano Frozen 2 Coding Kit.
 
 Find it on PyPI: [jigoro - PyPI](https://pypi.org/project/jigoro).
+
 Find it on GitHub: [xvfraudd/Jigoro](https://github.com/xvfraudd/Jigoro)
 
 **NOTE:** I have *not* tested this with the Kano Frozen 2 Coding Kit. It *should*, in theory, work, but unless someone can try it and see, I'm not certain.
@@ -43,12 +44,16 @@ dev.send(frame.pack()) # frame.pack() converts the frame data into bytes the Cod
 ```
 **NOTE:** Jigoro.send() won't send the packet if it's the same as the last one you tried to send. You can set `force` to `True` to bypass this.
 
+**NOTE:** As of 1.0.2, responses aren't waited for in Jigoro.send(). If you'd rather have responses waited for, which will cause much longer delay in sending packets, you can do so with `await_response`.
+
 ### Changing brightness, clearing the LEDs
 ```python
 dev.clear() # this sends a blank frame
 dev.set_brightness(100) # 0 - 100, where 0 is the dimmest setting and 100 is the brightest setting
 ```
 **NOTE:** Some values on the high and low ends may look similar. High values may cause eye strain.
+
+**NOTE:** As of 1.0.2, responses aren't waited for in Jigoro.set_brightness(). If you'd rather have responses waited for, which will cause much longer delay in sending packets, you can do so with `await_response`.
 
 ## The detailed details
 - LED packets are sent to `11a70301-f691-4b93-a6f4-0968f5b648f8`. The format is a `0x01` byte followed by big-endian RGB565 values for each LED. A `0x00` starting byte puts it in the regular demo-like mode that's seen when not connected, though you can change the color of the LEDs with the next two bytes (all bytes after seem to be unused), which persists after disconnection until the device is turned off. Other starting bytes have varying behavior, but I ultimately don't believe they do anything (though I'd love to be proven wrong!).
