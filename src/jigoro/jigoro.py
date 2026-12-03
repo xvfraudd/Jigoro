@@ -33,7 +33,7 @@ class Frame:
         self.colors: list = [(0,0,0)] * 9
     def set(self, led: int, r: int, g: int, b: int) -> Frame:
         if led not in range(0,9):
-            raise ValueError(F"{led} not an acceptable value.")
+            raise ValueError(f"{led} is not an acceptable value (should be 0-8).")
         """Set the color of any LED from zero to eight. Clockwise from the top right LED. Eight is the middle LED."""
         self.colors[led] = (clamp(r), clamp(g), clamp(b))
         return self
