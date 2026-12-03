@@ -96,10 +96,10 @@ class Jigoro:
         self._thread.join(timeout=5)
     
     async def _connect(self) -> None:
-        dx = await BleakScanner.find_device_by_address(self.address, timeout=15.0)
+        dx = await BleakScanner.find_device_by_address(self.address, timeout=8.0)
         if not dx:
             raise ConnectionError(f"Couldn't connect to the provided address ({self.address}).")
-        self._client = BleakClient(dx, timeout=15.0)
+        self._client = BleakClient(dx, timeout=10.0)
         try: await self._client.connect()
         except Exception as e:
             await self._disconnect()
@@ -122,10 +122,10 @@ class Jigoro:
             except: pass
             await asyncio.sleep(self.keep_alive)
     
-    async def _write(self, uuid: str, data: bytes) -> None:
+    async def _write(self, uuid: str, data: bytes, response: bool = True) -> None:
         async with self._lock:
             if self._client != None and self.connected:
-                try: await self._client.write_gatt_char(uuid,data,response=True)
+                try: await self._client.write_gatt_char(uuid,data,response=response)
                 except BleakGATTProtocolError as e:
                     raise BrokenPipeError(f"GATT Protocol Error, most likely a disconnection. ({e})")
                 except Exception as e:
@@ -176,7 +176,7 @@ class Jigoro:
         """Send an LED color packet to the Coding Kit. Returns True if write was attempted, otherwise False."""
         if packet == self._last_packet and not force:
             return False
-        self._run(self._write(led_uuid, packet))
+        self._run(self._write(led_uuid, packet, response=False))
         self._last_packet = packet
         return True
     
